@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import NotionRichText from "@/components/NotionRichText";
 import { articles, getArticle } from "@/lib/articles";
 import {
   getNotionBlogPost,
@@ -26,14 +27,18 @@ export async function generateMetadata({
     (await getNotionBlogPost(slug)) ??
     getArticle(slug);
 
-  return article
-    ? pageMetadata({
-        title: article.title,
-        description: article.excerpt,
-        path: `/blog/${slug}`,
-        ogType: "article",
-      })
-    : {};
+  if (!article) return {};
+
+  const notionMeta = "blocks" in article ? article : undefined;
+
+  return pageMetadata({
+    title: article.title,
+    description: article.excerpt,
+    path: `/blog/${slug}`,
+    ogType: "article",
+    image: notionMeta?.cover,
+    publishedTime: notionMeta?.isoDate,
+  });
 }
 
 function NotionBlockView({
@@ -88,7 +93,7 @@ function NotionBlockView({
   if (block.type === "heading_1") {
     return (
       <h2 className="mt-14 text-4xl font-semibold leading-tight text-[#17324f]">
-        {block.text}
+        <NotionRichText spans={block.rich} />
       </h2>
     );
   }
@@ -97,7 +102,7 @@ function NotionBlockView({
   if (block.type === "heading_2") {
     return (
       <h2 className="mt-12 text-3xl font-semibold leading-tight text-[#17324f]">
-        {block.text}
+        <NotionRichText spans={block.rich} />
       </h2>
     );
   }
@@ -106,7 +111,7 @@ function NotionBlockView({
   if (block.type === "heading_3") {
     return (
       <h3 className="mt-9 text-2xl font-semibold leading-tight text-[#17324f]">
-        {block.text}
+        <NotionRichText spans={block.rich} />
       </h3>
     );
   }
@@ -121,7 +126,7 @@ function NotionBlockView({
         style={indent}
       >
         <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b99155]" />
-        <p>{block.text}</p>
+        <p><NotionRichText spans={block.rich} /></p>
       </div>
     );
   }
@@ -138,7 +143,7 @@ function NotionBlockView({
         <span className="font-semibold text-[#b99155]">
           →
         </span>
-        <p>{block.text}</p>
+        <p><NotionRichText spans={block.rich} /></p>
       </div>
     );
   }
@@ -147,7 +152,7 @@ function NotionBlockView({
   if (block.type === "quote") {
     return (
       <blockquote className="my-8 border-l-2 border-[#b99155] pl-5 text-lg italic leading-8 text-slate-600">
-        {block.text}
+        <NotionRichText spans={block.rich} />
       </blockquote>
     );
   }
@@ -165,7 +170,7 @@ function NotionBlockView({
   if (block.type === "callout") {
     return (
       <div className="my-8 rounded-2xl bg-[#efece6] p-6 text-lg leading-8 text-slate-700">
-        {block.text}
+        <NotionRichText spans={block.rich} />
       </div>
     );
   }
@@ -176,7 +181,7 @@ function NotionBlockView({
       className="text-lg leading-8 text-slate-600"
       style={indent}
     >
-      {block.text}
+      <NotionRichText spans={block.rich} />
     </p>
   );
 }
@@ -221,6 +226,15 @@ export default async function ArticlePage({
         <p className="mt-8 max-w-2xl text-xl leading-9 text-slate-600">
           {article.excerpt}
         </p>
+
+        {notionArticle?.cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={notionArticle.cover}
+            alt=""
+            className="mt-12 aspect-[16/9] w-full rounded-3xl border border-[#17324f]/10 object-cover shadow-sm"
+          />
+        ) : null}
 
         <div className="mt-16 space-y-5">
           {notionArticle

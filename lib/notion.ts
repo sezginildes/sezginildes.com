@@ -14,7 +14,7 @@ type NotionBlock = {
   [key: string]: unknown;
 };
 
-type NotionPage = {
+export type NotionPage = {
   id: string;
   last_edited_time?: string;
   parent?: {
@@ -114,7 +114,7 @@ function richText(value: unknown): RichTextSpan[] {
   });
 }
 
-function plainText(value: unknown) {
+export function plainText(value: unknown) {
   return richText(value)
     .map((span) => span.text)
     .join("");
@@ -151,7 +151,7 @@ export async function notionRequest(
   return response.json();
 }
 
-function formatDate(value: unknown) {
+export function formatDate(value: unknown) {
   if (!value || typeof value !== "object" || !("start" in value) || !value.start) {
     return { label: "", iso: undefined };
   }
@@ -245,7 +245,7 @@ async function getRawChildren(parentId: string) {
 }
 
 // Alt blokları da sırayla çeker
-async function getBlocks(parentId: string, depth = 0): Promise<NotionContentBlock[]> {
+export async function getBlocks(parentId: string, depth = 0): Promise<NotionContentBlock[]> {
   const rawBlocks = await getRawChildren(parentId);
   const output: NotionContentBlock[] = [];
 

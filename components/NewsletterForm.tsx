@@ -4,7 +4,12 @@ import { useState } from "react";
 
 const PDF_URL = "";
 
-export default function NewsletterForm() {
+type NewsletterFormProps = { title?: string; text?: string };
+
+export default function NewsletterForm({
+  title = "Ayda birkaç e-posta, düşünmeye değer notlar.",
+  text = "Psikoloji, kariyer ve öğrenme üzerine yeni yazılar ile eğitim duyuruları. Dilediğiniz an listeden ayrılabilirsiniz.",
+}: NewsletterFormProps) {
   const [email, setEmail] = useState("");
   const [kvkk, setKvkk] = useState(false);
   const [company, setCompany] = useState("");
@@ -32,8 +37,8 @@ export default function NewsletterForm() {
       <div className="shell grid gap-10 py-20 sm:py-24 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
         <div>
           <p className="eyebrow">BÜLTEN</p>
-          <h2 className="display mt-4 text-4xl leading-[1.05] sm:text-5xl">Ayda birkaç e-posta, düşünmeye değer notlar.</h2>
-          <p className="mt-5 max-w-md leading-7 text-slate-600">Psikoloji, kariyer ve öğrenme üzerine yeni yazılar ile eğitim duyuruları. Dilediğiniz an listeden ayrılabilirsiniz.</p>
+          <h2 className="display mt-4 text-4xl leading-[1.05] sm:text-5xl">{title}</h2>
+          <p className="mt-5 max-w-md leading-7 text-slate-600">{text}</p>
         </div>
         {status === "success" ? (
           <div className="rounded-3xl bg-[#17324f] p-8 text-white sm:p-10">

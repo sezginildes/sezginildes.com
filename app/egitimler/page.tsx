@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import SeminarGallery from "@/components/SeminarGallery";
+import { getEtkinlikler } from "@/lib/etkinlikler";
 
 export const metadata: Metadata = pageMetadata({
   title: "Eğitim & Seminerler",
@@ -42,7 +44,11 @@ const seminarPhotos = [
   { src: "seminer14.png", label: "Eğitim ve seminer çalışması" },
 ];
 
-export default function EducationPage() {
+export const revalidate = 300;
+
+export default async function EducationPage() {
+  const etkinlikler = await getEtkinlikler();
+
   return <PageShell>
     <section className="overflow-hidden bg-[#17324f] text-white">
       <div className="shell grid gap-12 py-18 sm:py-24 lg:grid-cols-[1fr_.82fr] lg:items-center">
@@ -72,6 +78,19 @@ export default function EducationPage() {
       <SectionHeading eyebrow="SEMİNERLERDEN" title="Birlikte düşünmek, birlikte gelişmek." intro="Farklı kurum, okul ve topluluklarla gerçekleştirdiğim eğitim ve seminerlerden kareler." />
       <SeminarGallery photos={seminarPhotos} />
     </section>
+
+    {etkinlikler.length > 0 ? (
+      <section className="border-y border-[#17324f]/10 bg-[#efece6]">
+        <div className="shell flex flex-col gap-8 py-14 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow">REHBER ÖĞRETMENLER İÇİN</p>
+            <h2 className="display mt-4 text-3xl leading-tight sm:text-4xl">Sınıf rehberlik etkinlikleri</h2>
+            <p className="mt-4 leading-7 text-slate-600">Bir ders saatinde uygulanan etkinlikler: öğrenci kağıdı ve öğretmen yönergesi, ücretsiz PDF.</p>
+          </div>
+          <Link href="/etkinlikler" className="shrink-0 self-start rounded-full bg-[#17324f] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#10283f] active:scale-[0.97] lg:self-auto">Etkinliklere bak</Link>
+        </div>
+      </section>
+    ) : null}
 
     <section className="shell grid gap-10 py-20 sm:py-28 lg:grid-cols-[.75fr_1.25fr] lg:items-center">
       <div><p className="eyebrow">BİRLİKTE TASARLAYALIM</p><h2 className="display mt-4 text-4xl leading-tight sm:text-5xl">Kurumunuza uygun bir eğitim mi arıyorsunuz?</h2></div>

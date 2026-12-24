@@ -28,7 +28,7 @@ export type NotionPage = {
 type NotionFile = {
   type?: string;
   external?: { url?: string };
-  file?: { url?: string; expiry_time?: string };
+  file?: { url?: string };
 };
 
 export type RichTextSpan = {
@@ -136,7 +136,7 @@ export async function notionRequest(
       "Content-Type": "application/json",
       ...rest.headers,
     },
-    // Görsel yönlendirmesi her seferinde taze imzalı bağlantı ister.
+    // Görseller her seferinde taze imzalı bağlantı ister.
     ...(fresh
       ? { cache: "no-store" as const }
       : { next: { revalidate: REVALIDATE_SECONDS } }),
@@ -172,7 +172,7 @@ export function formatDate(value: unknown) {
 /**
  * Notion'a yüklenen dosyaların bağlantıları yaklaşık bir saat sonra geçersiz olur.
  * Bu yüzden sayfaya kalıcı bir site adresi yazılır; o adres her istendiğinde
- * Notion'dan taze bağlantıyı alıp yönlendirir (bkz. app/api/notion-image).
+ * görseli Notion'dan alıp sitenin kendi adresinden sunar (bkz. app/api/notion-image).
  * Dışarıdan bağlanmış (external) görseller olduğu gibi kullanılır.
  */
 function fileUrl(file: NotionFile | undefined, proxyPath: string) {
@@ -343,7 +343,7 @@ export const getNotionBlogPost = cache(
   }
 );
 
-/* ---------- Görsel yönlendirmesi için ---------- */
+/* ---------- Görselleri sunmak için ---------- */
 
 function isPublishedBlogPage(page: NotionPage | null) {
   if (!page || !blogDataSourceId) return false;
@@ -368,7 +368,7 @@ async function getFreshPage(pageId: string) {
 export async function resolveNotionImage(
   kind: "block" | "cover",
   id: string
-): Promise<{ url: string; expiresAt?: string } | null> {
+): Promise<{ url: string } | null> {
   if (!token || !isNotionId(id)) return null;
 
   if (kind === "cover") {
@@ -379,7 +379,7 @@ export async function resolveNotionImage(
       ?.files?.[0];
     const url = file?.type === "external" ? file.external?.url : file?.file?.url;
 
-    return url ? { url, expiresAt: file?.file?.expiry_time } : null;
+    return url ? { url } : null;
   }
 
   const block = (await notionRequest(`/blocks/${id}`, { fresh: true })) as NotionBlock | null;
@@ -400,5 +400,5 @@ export async function resolveNotionImage(
   const image = block.image as NotionFile | undefined;
   const url = image?.type === "external" ? image.external?.url : image?.file?.url;
 
-  return url ? { url, expiresAt: image?.file?.expiry_time } : null;
+  return url ? { url } : null;
 }

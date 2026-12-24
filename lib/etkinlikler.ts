@@ -7,12 +7,11 @@ import {
   type NotionContentBlock,
   type NotionPage,
 } from "@/lib/notion";
+import { SITE_HOSTS } from "@/lib/site";
 
 // Notion'daki "Sınıf Rehberlik Etkinlikleri" veritabanı (gizli bilgi değildir).
 const dataSourceId =
   process.env.NOTION_ACTIVITY_DATA_SOURCE_ID || "43e91e46-ad47-8149-a517-000b054d2a95";
-
-const SITE_ORIGIN = "https://sezginildes.com";
 
 export type Etkinlik = {
   id: string;
@@ -44,7 +43,8 @@ function mapEtkinlik(page: NotionPage): Etkinlik | null {
   const link = (name: string) => {
     const url = (properties[name] as { url?: string | null })?.url?.trim();
     if (!url) return undefined;
-    if (url.startsWith(`${SITE_ORIGIN}/`)) return url.slice(SITE_ORIGIN.length);
+    const origin = SITE_HOSTS.map((host) => `https://${host}`).find((item) => url.startsWith(`${item}/`));
+    if (origin) return url.slice(origin.length);
     return url.startsWith("https://") ? url : undefined;
   };
 

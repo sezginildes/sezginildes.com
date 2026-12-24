@@ -8,13 +8,13 @@ export const metadata: Metadata = {
     "Bir duyguyu gerçekten bırakmakla onu bastırmak arasındaki fark nedir? Kaygı, utanç, yetersizlik ve bağlanma korkularına şefkatli bir bakış.",
   alternates: {
     canonical:
-      "https://sezginildes.com/blog/duyguyu-birakmak-mi-kendinden-kopmak-mi",
+      "/blog/duyguyu-birakmak-mi-kendinden-kopmak-mi",
   },
   openGraph: {
     title: "Duyguyu Bırakmak mı, Kendinden Kopmak mı?",
     description:
       "İyileşmek hiçbir şey hissetmemek değil; hissederken kendinden kopmamayı öğrenmektir.",
-    url: "https://sezginildes.com/blog/duyguyu-birakmak-mi-kendinden-kopmak-mi",
+    url: "/blog/duyguyu-birakmak-mi-kendinden-kopmak-mi",
     siteName: "Sezgin İldeş",
     type: "article",
     locale: "tr_TR",

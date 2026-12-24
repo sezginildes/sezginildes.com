@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { RichTextSpan } from "@/lib/notion";
-
-const SITE_HOSTS = ["sezginildes.com", "www.sezginildes.com"];
+import { SITE_HOSTS } from "@/lib/site";
 
 // Notion içi sayfa bağlantıları ("/3a39...") sitede karşılığı olmadığı için düz metin kalır.
 function resolveHref(href?: string) {

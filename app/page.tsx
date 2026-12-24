@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
@@ -7,6 +8,8 @@ import YouTubeShowcase from "@/components/YouTubeShowcase";
 import NewsletterForm from "@/components/NewsletterForm";
 import ServicePaths from "@/components/ServicePaths";
 import { articles } from "@/lib/articles";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const supportTopics = ["Kaygı ve stres", "Erteleme ve odaklanma", "Travmatik yaşantıların etkileri", "Karar verme", "Kendini tanıma", "Yaşam yönü", "Kariyer geçişleri"];
 const trustPoints = [

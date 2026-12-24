@@ -37,7 +37,8 @@ export async function GET(
   const type = source.headers.get("content-type") ?? "";
   if (!source.ok || !source.body || !type.startsWith("image/")) {
     console.error("Notion görseli alınamadı:", kind, id, source.status, type);
-    await source.body?.cancel();
+    // Beklenmez: Next'in fetch sarmalayıcısında cancel() hiç bitmeyebilir ve yanıtı kilitler.
+    source.body?.cancel().catch(() => {});
     return empty(502, "no-store");
   }
 
